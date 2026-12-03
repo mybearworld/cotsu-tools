@@ -225,7 +225,7 @@ div.card-word.cotsu-tools-card-word-clone {
   margin-left: 0.3rem;
 }
 .cotsu-tools-definition-paren {
-  color: color-mix(currentcolor 70%, var(--cotsu-tools-cyan-surface));
+  color: var(--cotsu-tools-muted);
 }
 .cotsu-tools-definition-context {
   font-variant-caps: all-small-caps;
@@ -237,7 +237,7 @@ div.card-word.cotsu-tools-card-word-clone {
   align-items: center;
   margin-top: 0.5rem;
   font-size: 0.8rem;
-  color: #666;
+  color: var(--cotsu-tools-muted);
 }
 
 /* Dummy question */
