@@ -379,6 +379,11 @@ body.cotsu-tools-katakana-mode.cotsu-tools-cursive-font {
   display: none;
 }
 
+/* Keyboard shortcuts */
+.MuiButtonBase-root.Mui-focusVisible > .MuiTouchRipple-root {
+  display: none;
+}
+
 /* Reading exercise design */
 .practice-screen .practice-navigation::before,
 .practice-screen .practice-navigation::after {

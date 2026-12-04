@@ -19,6 +19,8 @@ import {
 
 export const handleExerciseWords = async (records: MutationRecord[]) => {
   handleUpdatedWord(records);
+  handleTypoDialog(records);
+  handleTypoDialogClose(records);
   handleUpdatedCardWord(records);
   handleWrongAnswer(records);
   handleInitialSummary(records);
@@ -107,6 +109,12 @@ const handleUpdatedWord = (records: MutationRecord[]) => {
         if (readingUncertainElement) {
           (readingUncertainElement as HTMLInputElement).click();
         }
+      } else if (e.key === ".") {
+        e.preventDefault();
+        const typoElement = document.querySelector("[class*=_action-typo_]");
+        if (typoElement) {
+          (typoElement as HTMLInputElement).click();
+        }
       } else if (e.key === "Enter") {
         e.preventDefault();
         element(
@@ -114,6 +122,52 @@ const handleUpdatedWord = (records: MutationRecord[]) => {
         ).click();
       }
     });
+  }
+};
+
+const isTypoDialog = (element: unknown) =>
+  element instanceof HTMLDivElement &&
+  element.classList.contains("MuiDialog-root") &&
+  element.querySelector("#typo-dialog-title");
+
+let typoListener: ((e: KeyboardEvent) => void) | null = null;
+
+const handleTypoDialog = (records: MutationRecord[]) => {
+  if (!records.some((record) => isTypoDialog(record.addedNodes[0]))) return;
+  const cancelElement = element(
+    document.querySelector(".MuiButton-root[class*=_cancel_]"),
+  );
+  const skipElement = element(
+    document.querySelector(".MuiButton-root[class*=_confirm_]"),
+  );
+  typoListener = (e: KeyboardEvent) => {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    e.preventDefault();
+    console.log(skipElement.matches(":focus"), "ar");
+    if (skipElement.matches(":focus")) cancelElement.focus();
+    else skipElement.focus();
+  };
+  document.body.addEventListener("keydown", typoListener);
+  cancelElement.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter") return;
+    e.preventDefault();
+    e.stopPropagation();
+    cancelElement.click();
+  });
+  skipElement.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter") return;
+    e.preventDefault();
+    e.stopPropagation();
+    skipElement.click();
+  });
+};
+
+const handleTypoDialogClose = (records: MutationRecord[]) => {
+  if (!records.some((record) => isTypoDialog(record.removedNodes[0]))) return;
+  if (typoListener) {
+    document.body.removeEventListener("keydown", typoListener);
+    typoListener = null;
+    element(document.querySelector(".reading-controls > input")).focus();
   }
 };
 
