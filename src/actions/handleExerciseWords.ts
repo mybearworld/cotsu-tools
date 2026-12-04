@@ -96,6 +96,26 @@ const handleUpdatedWord = (records: MutationRecord[]) => {
   } else {
     void getWadokuInformation(currentQuestion.writing, currentQuestion.reading);
   }
+  if (document.body.dataset.cotsuToolsHasAddedInputListener === undefined) {
+    document.body.dataset.cotsuToolsHasAddedInputListener = "";
+    document.body.addEventListener("keydown", (e) => {
+      console.log(e.key);
+      if (e.key === "/") {
+        e.preventDefault();
+        const readingUncertainElement = document.querySelector(
+          ".reading-uncertain > input",
+        );
+        if (readingUncertainElement) {
+          (readingUncertainElement as HTMLInputElement).click();
+        }
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        element(
+          document.querySelector(".practice-primary-action > button"),
+        ).click();
+      }
+    });
+  }
 };
 
 const handleUpdatedCardWord = (records: MutationRecord[]) => {
