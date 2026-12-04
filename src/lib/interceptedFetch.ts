@@ -2,7 +2,7 @@ import { gmfetch } from "./gmfetch";
 import { LowercaseLevel } from "./levels";
 
 let resolveStats: (newStats: Awaited<typeof stats>) => void;
-export const stats: Promise<{
+export let stats: Promise<{
   userid: string;
   progress: Record<
     LowercaseLevel,
@@ -13,6 +13,11 @@ export const stats: Promise<{
 }> = new Promise((resolve) => {
   resolveStats = resolve;
 });
+const renewStats = () => {
+  stats = new Promise((resolve) => {
+    resolveStats = resolve;
+  });
+};
 export let readingExercise: {
   questions: {
     writing: string;
@@ -54,6 +59,9 @@ export const startInterceptingFetch = () => {
             },
       );
       requestBody = JSON.stringify(parsedRequestBody);
+    }
+    if (url === "https://api.cotsu.de/user.php?r=stats") {
+      renewStats();
     }
     const response = await _fetch(url, { ...options, body: requestBody });
     let body = await response.text();
