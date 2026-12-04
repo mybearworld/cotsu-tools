@@ -99,7 +99,6 @@ const handleUpdatedWord = (records: MutationRecord[]) => {
   if (document.body.dataset.cotsuToolsHasAddedInputListener === undefined) {
     document.body.dataset.cotsuToolsHasAddedInputListener = "";
     document.body.addEventListener("keydown", (e) => {
-      console.log(e.key);
       if (e.key === "/") {
         e.preventDefault();
         const readingUncertainElement = document.querySelector(
