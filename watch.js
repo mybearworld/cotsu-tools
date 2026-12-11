@@ -14,7 +14,7 @@ import { context } from "esbuild";
 // @namespace   mybearworld
 // @match       *://cotsu.de/*
 // @grant       GM.xmlHttpRequest
-// @version     1.22.1
+// @version     1.23.0
 // @license     MIT
 // @author      mybearworld
 // @description Userscript für https://cotsu.de.
