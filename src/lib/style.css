@@ -9,10 +9,12 @@
   --cotsu-tools-cyan-surface: var(--cotsu-cyan-surface, #def6fa);
   --cotsu-tools-text: var(--cotsu-text, #24384a);
   --cotsu-tools-muted: var(--cotsu-muted, #657582);
+  --cotsu-tools-accent: var(--cotsu-accent, #23c7e7);
 }
 @font-face {
   font-family: "Klee One All Katakana";
   src: url("https://mybearworld.github.io/japanese-fonts/out/KleeOneAllKatakana.ttf");
+  font-weight: 400 700;
   unicode-range: U+3041-3096;
 }
 @font-face {
@@ -29,12 +31,30 @@
   font-weight: 400;
   unicode-range: U+3041-3096;
 }
+@font-face {
+  font-family: "WDXL Lubrifont JP N";
+  src: url("https://mybearworld.github.io/japanese-fonts/src/WDXLLubrifontJPN-Regular.ttf");
+  font-weight: 400;
+  unicode-range: U+A5, U+4E00-9FFF, U+30??, U+FF10-FF1F, U+FF66-FF9F, U+FF5E;
+}
+@font-face {
+  font-family: "WDXL Lubrifont JP N All Katakana";
+  src: url("https://mybearworld.github.io/japanese-fonts/out/WDXLLubrifontJPNAllKatakana.ttf");
+  font-weight: 400;
+  unicode-range: U+3041-3096;
+}
 body {
   --cotsu-tools-default-font: Raleway, Klee One, sans-serif;
   --cotsu-tools-font: var(--cotsu-tools-default-font);
+  --cotsu-tools-katakana-font: Klee One All Katakana;
 }
-body.cotsu-tools-cursive-font {
+body[data-cotsu-tools-font="yuji-syuku"] {
   --cotsu-tools-font: Yuji Syuku, var(--cotsu-tools-default-font);
+  --cotsu-tools-katakana-font: Yuji Syuku All Katakana;
+}
+body[data-cotsu-tools-font="lubrifont"] {
+  --cotsu-tools-font: WDXL Lubrifont JP N, var(--cotsu-tools-default-font);
+  --cotsu-tools-katakana-font: WDXL Lubrifont JP N All Katakana;
 }
 a,
 body,
@@ -55,20 +75,17 @@ body:has(.cotsu-tools-dialog:open) {
 .header-account {
   text-wrap: nowrap;
 }
-.cotsu-tools-new-badge {
-  background-color: #ff4e71;
-  color: white;
-  font-weight: bold;
-  padding: 0 0.5rem;
+.cotsu-tools-settings-button {
+  position: relative;
+}
+.cotsu-tools-new-icon {
+  position: absolute;
+  top: 25px;
+  right: 10px;
+  width: 7px;
+  height: 7px;
+  background-color: currentColor;
   border-radius: 999px;
-}
-.cotsu-tools-new-badge.cotsu-tools-new-badge-nav-bar {
-  background-color: white;
-  color: #ff4e71;
-  margin-left: 0.5rem;
-}
-.cotsu-tools-new-badge.cotsu-tools-new-badge-dialog {
-  margin-left: 0.25rem;
 }
 .cotsu-tools-dialog {
   border: 1px solid var(--cotsu-tools-line);
@@ -122,6 +139,14 @@ body:has(.cotsu-tools-dialog:open) {
   font-size: 1.5rem;
   font-weight: 700;
 }
+.cotsu-tools-new-badge {
+  background-color: var(--cotsu-tools-primary);
+  color: white;
+  font-weight: bold;
+  padding: 0 0.5rem;
+  border-radius: 999px;
+  margin-left: 0.25rem;
+}
 .cotsu-tools-dialog label {
   display: flex;
   gap: 0.5rem;
@@ -138,6 +163,11 @@ body:has(.cotsu-tools-dialog:open) {
   padding: 10px 20px;
   font-size: inherit;
   align-self: end;
+}
+.cotsu-tools-dialog .cotsu-tools-text-preview {
+  background-color: var(--cotsu-tools-cyan-surface);
+  border-left: 3px solid var(--cotsu-tools-accent);
+  padding-left: 10px;
 }
 
 /* Pitch accent */
@@ -321,21 +351,14 @@ div.card-word.cotsu-tools-card-word-clone {
 }
 
 /* Katakana mode */
-body {
-  --cotsu-tools-kana-font: ;
-}
-body.cotsu-tools-katakana-mode {
-  --cotsu-tools-kana-font: Klee One All Katakana, var(--cotsu-tools-font);
-}
-body.cotsu-tools-katakana-mode.cotsu-tools-cursive-font {
-  --cotsu-tools-kana-font: Yuji Syuku All Katakana, var(--cotsu-tools-font);
-}
-.reading-controls input,
-.cotsu-tools-pitch-accent,
-.cotsu-tools-pitch-accent span,
-.commonReading,
-.commonReading b {
-  font-family: var(--cotsu-tools-kana-font) !important;
+.cotsu-tools-katakana-mode .reading-controls input,
+.cotsu-tools-katakana-mode .cotsu-tools-pitch-accent,
+.cotsu-tools-katakana-mode .cotsu-tools-pitch-accent span,
+.cotsu-tools-katakana-mode .commonReading,
+.cotsu-tools-katakana-mode .commonReading b,
+.cotsu-tools-katakana-mode .cotsu-tools-kana-preview {
+  font-family:
+    var(--cotsu-tools-katakana-font), var(--cotsu-tools-font) !important;
 }
 
 /* Other words with Kanji */

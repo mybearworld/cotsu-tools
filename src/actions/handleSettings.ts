@@ -1,5 +1,5 @@
 import { isSceneChange } from "../lib/isSceneChange";
-import { element } from "../lib/element";
+import { element, text } from "../lib/element";
 import {
   definitionElement,
   meaningElement,
@@ -12,7 +12,6 @@ import {
   isAcknowledged,
   setSetting,
   SETTING_IDS,
-  settingName,
   addSettingsToDOM,
 } from "../lib/settings";
 
@@ -21,7 +20,7 @@ const createDialog = () => {
   dialog.classList.add("cotsu-tools-dialog");
   const closeDialog = () => {
     dialog.close();
-    dialog.querySelectorAll(".cotsu-tools-new-badge").forEach((badge) => {
+    dialog.querySelectorAll(".cotsu-tools-new-marker").forEach((badge) => {
       badge.remove();
     });
   };
@@ -55,28 +54,57 @@ const createDialog = () => {
   settingsHeader.textContent = "Einstellungen";
   dialogWrapper.append(settingsHeader);
   SETTING_IDS.forEach((id) => {
-    const label = document.createElement("label");
-    const checkbox = document.createElement("input");
-    checkbox.type = "checkbox";
-    checkbox.checked = getSetting(id);
-    checkbox.addEventListener("input", () => {
-      setSetting(id, checkbox.checked);
-    });
-    label.append(checkbox);
+    const setting = getSetting(id);
     const description = document.createElement("span");
-    description.textContent = settingName(id);
+    description.textContent = setting.name;
     if (!isAcknowledged(id)) {
       const newBadge = document.createElement("span");
       newBadge.textContent = "Neu";
-      newBadge.classList.add(
-        "cotsu-tools-new-badge",
-        "cotsu-tools-new-badge-dialog",
-      );
+      newBadge.classList.add("cotsu-tools-new-badge", "cotsu-tools-new-marker");
       description.append(newBadge);
     }
-    label.append(description);
-    dialogWrapper.append(label);
+    if (setting.type === "boolean") {
+      const label = document.createElement("label");
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.checked = setting.value;
+      checkbox.addEventListener("input", () => {
+        setSetting(id, checkbox.checked);
+      });
+      label.append(checkbox);
+      label.append(description);
+      dialogWrapper.append(label);
+    } else if (setting.type === "select") {
+      const label = document.createElement("label");
+      label.append(description);
+      const select = document.createElement("select");
+      setting.options.forEach((option) => {
+        const optionElement = document.createElement("option");
+        optionElement.value = option.id;
+        optionElement.textContent = option.name;
+        select.append(optionElement);
+      });
+      select.value = setting.value;
+      select.addEventListener("input", () => {
+        setSetting(id, select.value);
+      });
+      label.append(select);
+      dialogWrapper.append(label);
+    }
   });
+  const textPreviewHeader = document.createElement("h3");
+  textPreviewHeader.textContent = "Textvorschau:";
+  dialogWrapper.append(textPreviewHeader);
+  const textPreview = document.createElement("div");
+  textPreview.lang = "ja";
+  textPreview.classList.add("cotsu-tools-text-preview");
+  textPreview.innerHTML =
+    "あいうえお　アイウエオ<br>一二三四五六　月火水木金土日<br>勉強してね → ";
+  const kanaPreview = document.createElement("span");
+  kanaPreview.classList.add("cotsu-tools-kana-preview");
+  kanaPreview.textContent = "べんきょうしてね";
+  textPreview.append(kanaPreview);
+  dialogWrapper.append(textPreview);
   const debuggingDetails = document.createElement("details");
   const debuggingSummary = document.createElement("summary");
   const debuggingHeader = document.createElement("h3");
@@ -124,18 +152,14 @@ const addSettingsDialog = (records: MutationRecord[]) => {
   if (!(dialog instanceof HTMLDialogElement))
     throw new Error("Settings aren't a dialog");
   const settingsButton = document.createElement("button");
-  settingsButton.classList.add("theme-toggle");
+  settingsButton.classList.add("theme-toggle", "cotsu-tools-settings-button");
   settingsButton.ariaLabel = "Cotsu-Tools";
   settingsButton.title = "Cotsu-Tools";
   settingsButton.innerHTML = WRENCH_ICON;
   let newBadge = null;
   if (doAcknowledgeableSettingsExist()) {
     newBadge = document.createElement("span");
-    newBadge.textContent = "Neu";
-    newBadge.classList.add(
-      "cotsu-tools-new-badge",
-      "cotsu-tools-new-badge-nav-bar",
-    );
+    newBadge.classList.add("cotsu-tools-new-icon", "cotsu-tools-new-marker");
     settingsButton.append(newBadge);
   }
   settingsButton.addEventListener("click", () => {
