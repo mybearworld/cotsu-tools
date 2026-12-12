@@ -43,6 +43,18 @@
   font-weight: 400;
   unicode-range: U+3041-3096;
 }
+@font-face {
+  font-family: "851 Tegaki Zatsu";
+  src: url("https://mybearworld.github.io/japanese-fonts/src/851tegaki_zatsu_normal_0883.ttf");
+  font-weight: 400;
+  unicode-range: U+A5, U+4E00-9FFF, U+30??, U+FF10-FF1F, U+FF66-FF9F, U+FF5E;
+}
+@font-face {
+  font-family: "851 Tegaki Zatsu All Katakana";
+  src: url("https://mybearworld.github.io/japanese-fonts/out/851TegakiZatsuAllKatakana.ttf");
+  font-weight: 400;
+  unicode-range: U+3041-3096;
+}
 body {
   --cotsu-tools-default-font: Raleway, Klee One, sans-serif;
   --cotsu-tools-font: var(--cotsu-tools-default-font);
@@ -55,6 +67,10 @@ body[data-cotsu-tools-font="yuji-syuku"] {
 body[data-cotsu-tools-font="lubrifont"] {
   --cotsu-tools-font: WDXL Lubrifont JP N, var(--cotsu-tools-default-font);
   --cotsu-tools-katakana-font: WDXL Lubrifont JP N All Katakana;
+}
+body[data-cotsu-tools-font="851tegakizatsu"] {
+  --cotsu-tools-font: "851 Tegaki Zatsu", var(--cotsu-tools-default-font);
+  --cotsu-tools-katakana-font: "851 Tegaki Zatsu All Katakana";
 }
 a,
 body,

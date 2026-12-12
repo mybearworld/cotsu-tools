@@ -34,6 +34,7 @@ const settings = {
       { id: "default", name: "Klee One (Standart)" },
       { id: "yuji-syuku", name: "Yuji Syuku" },
       { id: "lubrifont", name: "WDXL Lubrifont JP N" },
+      { id: "851tegakizatsu", name: "851 Tegaki Zatsu" },
     ],
     value: "default",
   }),
