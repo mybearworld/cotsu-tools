@@ -173,7 +173,8 @@ export const getWadokuInformation = async (
             currentNode.textContent === "Verlagsn." ||
             currentNode.textContent === "japan. Gesch." ||
             currentNode.textContent === "Einzel-Kanji" ||
-            currentNode.textContent === "Ortsn."
+            currentNode.textContent === "Ortsn." ||
+            currentNode.textContent === "Gebietsn."
           ) {
             isUndesirableDefinition = true;
           }
